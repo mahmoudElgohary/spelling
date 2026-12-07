@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F7F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Blind Spots">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Spelling &amp; Grammar Blind Spots</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=IBM+Plex+Serif:wght@600&display=swap">
 <style>
@@ -144,7 +152,7 @@ section{margin-block:34px 0}
 .freq{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:var(--accent);background:var(--accent-bg);border-radius:10px;padding:1px 7px;margin-left:8px;vertical-align:2px;font-variant-numeric:tabular-nums}
 .gram .spell{font-size:16px}
 .gram .ar{grid-column:1/-1;grid-row:auto;text-align:right;font-size:14px;color:var(--muted);margin-top:2px}
-.say.solo{padding:3px}
+.phrase.gp{display:flex;align-items:center;gap:10px}
 .srule b{color:var(--ink);font-weight:600}
 .seg{display:inline-flex;gap:4px;flex-wrap:wrap}
 
@@ -169,10 +177,73 @@ body.practice .word.shown .good,body.practice .word.shown .phrase b,body.practic
 .hint{color:var(--muted);font-size:13px;margin:4px 0 0;padding:8px 12px;background:var(--sunk);border-radius:7px}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
 
+/* ---- touch + icons ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#practice,#slow{display:inline-flex;align-items:center;gap:6px}
+.mark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tab{display:inline-flex;align-items:baseline;gap:6px}
+.tc{font-size:11px;font-variant-numeric:tabular-nums;color:var(--faint)}
+.tab[aria-pressed="true"] .tc{color:inherit}
+.play,.mark{position:relative}
+.play::after,.mark::after{content:"";position:absolute;inset:-10px}
+.play:active,.mark:active,.tgl:active{transform:scale(.92)}
+.play,.mark,.tgl{transition:transform .12s ease-out,background-color .15s,border-color .15s,color .15s}
+@media screen{ section{content-visibility:auto;contain-intrinsic-size:auto 1400px} }
+
+/* ---- phone: mobile first priority ---- */
+@media (max-width:640px){
+  body{font-size:16px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));
+       padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  header{padding-block:22px 14px}
+  .eyebrow{font-size:10.5px;margin-bottom:8px}
+  .lede{font-size:15px}
+  .controls{flex-wrap:nowrap;gap:8px;padding-block:10px;margin-inline:-14px;padding-inline:14px}
+  .search{font-size:16px;min-height:44px;flex:1 1 auto;border-radius:10px}
+  #practice,#slow{min-height:44px;padding:0 11px;border-radius:10px;font-size:13px}
+  #slow span{display:none} #slow{padding:0;width:44px;justify-content:center}
+  #print{display:none}
+  .seg{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+       background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);
+       border-top:1px solid var(--line-strong);padding:4px max(6px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
+  .tab{flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:none;background:none;border-radius:10px;
+       font-size:12px;color:var(--muted);padding:4px 2px;white-space:normal;text-align:center;line-height:1.15}
+  .tab .tl{font-weight:600}
+  .tab .tc{font-size:11px}
+  .tab[aria-pressed="true"]{background:var(--accent-bg);color:var(--accent)}
+  .prog{padding-block:8px 4px}
+  .part{margin-top:32px}
+  .ptitle{font-size:24px}
+  .psub{font-size:14px}
+  section{margin-block:26px 0}
+  .shead h2{font-size:18.5px}
+  .srule{font-size:14.5px}
+  .word{padding-block:14px;gap:6px 12px}
+  .spell{font-size:18px}
+  .gram .spell{font-size:16.5px;line-height:1.4}
+  .ar{font-size:16px}
+  .gram .ar{font-size:15px}
+  .line2{gap:10px 12px;margin-top:6px}
+  .say{padding:4px 12px 4px 4px;gap:9px}
+  .say.solo{padding:4px}
+  .say code{font-size:13.5px}
+  .play{width:34px;height:34px}
+  .play svg{width:12px;height:12px}
+  .play.ghost{width:30px;height:30px;vertical-align:middle;margin-left:2px}
+  .mark{width:34px;height:34px;border-radius:9px;order:2;margin-left:auto}
+  .phrase{order:3;flex:1 1 100%;font-size:15px;line-height:1.55}
+  .freq{font-size:12px}
+  .gram .phrase{order:1;flex:1 1 0}
+  .phrase.gp{gap:12px}
+  .hint,.note{font-size:14px}
+  footer{font-size:13px}
+}
+@media (max-width:360px){ #practice span{display:none} #practice{padding:0;width:44px;justify-content:center} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
   body{background:#fff;color:#000;padding:0;font-size:11pt}
-  .controls,.prog,.play,.mark,footer,.note{display:none!important}
+  .controls,.prog,.play,.mark,footer,.note,.seg{display:none!important}
   section{break-inside:avoid} .word{break-inside:avoid;padding-block:7px}
   .bad{color:#000} .good{color:#000;text-decoration:underline}
   body.practice .good,body.practice .phrase b,body.practice .ar{filter:none}
@@ -185,19 +256,19 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 <header>
   <p class="eyebrow">4,613 of your messages · 24,434 of my replies</p>
   <h1>Spelling &amp; Grammar Blind Spots</h1>
-  <p class="lede"><b id="cMiss">0</b> words you misspelled and <b id="cGram">0</b> grammar mistakes from every project on this account, plus <b id="cVocab">0</b> words I use most when I reply to you. Tap <span style="color:var(--accent)">▶</span> to hear it in an American accent.</p>
+  <p class="lede"><b id="cMiss">0</b> words you misspelled and <b id="cGram">0</b> grammar mistakes from every project on this account, plus <b id="cVocab">0</b> words I use most when I reply to you. Tap the blue play button to hear it in an American accent.</p>
 </header>
 
 <div class="controls">
-  <input class="search" id="q" type="search" placeholder="Search a word…" aria-label="Search words">
+  <input class="search" id="q" type="search" placeholder="Search words…" aria-label="Search words" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
   <div class="seg" role="group" aria-label="Show">
-    <button class="tgl" data-show="all" aria-pressed="true">All</button>
-    <button class="tgl" data-show="miss" aria-pressed="false">Misspelled</button>
-    <button class="tgl" data-show="gram" aria-pressed="false">Grammar</button>
-    <button class="tgl" data-show="vocab" aria-pressed="false">Claude's words</button>
+    <button class="tgl tab" data-show="all" aria-pressed="true"><span class="tl">All</span><span class="tc" id="nAll"></span></button>
+    <button class="tgl tab" data-show="miss" aria-pressed="false"><span class="tl">Spelling</span><span class="tc" id="nMiss"></span></button>
+    <button class="tgl tab" data-show="gram" aria-pressed="false"><span class="tl">Grammar</span><span class="tc" id="nGram"></span></button>
+    <button class="tgl tab" data-show="vocab" aria-pressed="false"><span class="tl">Claude's words</span><span class="tc" id="nVocab"></span></button>
   </div>
-  <button class="tgl" id="practice" aria-pressed="false">Practice mode</button>
-  <button class="tgl" id="slow" aria-pressed="false">Slow</button>
+  <button class="tgl" id="practice" aria-pressed="false" title="Hide the answers, tap a row to reveal" aria-label="Practice mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Practice</span></button>
+  <button class="tgl" id="slow" aria-pressed="false" title="Speak slower" aria-label="Slow speech"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Slow</span></button>
   <button class="tgl" id="print">Print</button>
 </div>
 
@@ -722,7 +793,7 @@ function row(id, kind, bad, good, ar, phrase, say, freq, grp) {
     ? `<span class="good">${esc(good)}</span><span class="freq" title="Times Claude used it">×${freq}</span>`
     : `<span class="bad">${esc(bad)}</span><span class="arrow">→</span><span class="good">${esc(good)}</span>` +
       (kind === 'gram' ? `<span class="freq" title="Lines where you wrote it">×${freq}</span>` : '');
-  const sayBox = say
+  const sayBox = kind === 'gram' ? '' : say
     ? `<span class="say"><button class="play" data-say="${esc(good)}" aria-label="Hear ${esc(good)}">${PLAY}</button><code>${esc(say)}</code></span>`
     : `<span class="say solo"><button class="play" data-say="${esc(good.split(' · ')[0])}" aria-label="Hear ${esc(good)}">${PLAY}</button></span>`;
   return `<div class="word ${kind}" id="w${id}" data-k="${esc(((bad||'')+' '+good+' '+ar).toLowerCase())}" data-p="${esc(phrase.toLowerCase())}">
@@ -730,8 +801,10 @@ function row(id, kind, bad, good, ar, phrase, say, freq, grp) {
     <div class="ar">${esc(ar)}</div>
     <div class="line2">
       ${sayBox}
-      <span class="phrase">${kind === 'gram' ? boldPhrase(phrase, good) : bold(phrase, good)} <button class="play ghost" data-say="${esc(phrase)}" aria-label="Hear the phrase">${PLAY}</button></span>
-      <button class="mark" data-id="${id}" aria-label="Mark ${esc(good)} as learned" aria-pressed="false">✓</button>
+      ${kind === 'gram'
+        ? `<span class="phrase gp"><button class="play" data-say="${esc(phrase)}" aria-label="Hear the sentence">${PLAY}</button><span>${boldPhrase(phrase, good)}</span></span>`
+        : `<span class="phrase">${bold(phrase, good)} <button class="play ghost" data-say="${esc(phrase)}" aria-label="Hear the phrase">${PLAY}</button></span>`}
+      <button class="mark" data-id="${id}" aria-label="Mark ${esc(good)} as learned" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     </div>
   </div>`;
 }
@@ -766,6 +839,7 @@ document.getElementById('list').innerHTML = html;
 document.getElementById('cMiss').textContent = nMiss;
 document.getElementById('cVocab').textContent = nVocab;
 document.getElementById('cGram').textContent = nGram;
+[['nAll', total], ['nMiss', nMiss], ['nGram', nGram], ['nVocab', nVocab]].forEach(([i, n]) => document.getElementById(i).textContent = n);
 
 /* ---------- speech ---------- */
 const note = document.getElementById('note');
@@ -842,8 +916,13 @@ document.addEventListener('click', e => {
 });
 
 const practiceBtn = document.getElementById('practice');
+const PREF = 'spelling-blind-spots-prefs';
+let prefs = {};
+try { prefs = JSON.parse(localStorage.getItem(PREF) || '{}'); } catch (e) {}
+const savePrefs = () => { try { localStorage.setItem(PREF, JSON.stringify(prefs)); } catch (e) {} };
 practiceBtn.addEventListener('click', () => {
   const on = practiceBtn.getAttribute('aria-pressed') === 'true';
+  prefs.practice = !on; savePrefs();
   practiceBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
   document.body.classList.toggle('practice', !on);
   if (on) document.querySelectorAll('.word.shown').forEach(w => w.classList.remove('shown'));
@@ -853,6 +932,7 @@ const slowBtn = document.getElementById('slow');
 slowBtn.addEventListener('click', () => {
   slow = slowBtn.getAttribute('aria-pressed') !== 'true';
   slowBtn.setAttribute('aria-pressed', slow ? 'true' : 'false');
+  prefs.slow = slow; savePrefs();
 });
 
 document.getElementById('print').addEventListener('click', () => window.print());
@@ -886,10 +966,15 @@ function applyFilter() {
 }
 q.addEventListener('input', applyFilter);
 document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
-  show = b.dataset.show;
+  if (show === b.dataset.show) { window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+  show = b.dataset.show; prefs.show = show; savePrefs();
+  window.scrollTo({top: 0});
   document.querySelectorAll('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   applyFilter();
 }));
+if (prefs.practice) practiceBtn.click();
+if (prefs.slow) slowBtn.click();
+if (prefs.show && prefs.show !== 'all') { const b = document.querySelector('[data-show="' + prefs.show + '"]'); if (b) b.click(); }
 </script>
 </body>
 </html>
