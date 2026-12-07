@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Spelling Blind Spots</title>
+<title>Spelling &amp; Grammar Blind Spots</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=IBM+Plex+Serif:wght@600&display=swap">
 <style>
 :root{
@@ -142,6 +142,10 @@ section{margin-block:34px 0}
 .ptitle{font-family:"IBM Plex Serif",Georgia,serif;font-size:clamp(22px,4.5vw,28px);font-weight:600;margin:0 0 4px;text-wrap:balance}
 .psub{color:var(--muted);font-size:13.5px;margin:0}
 .freq{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:var(--accent);background:var(--accent-bg);border-radius:10px;padding:1px 7px;margin-left:8px;vertical-align:2px;font-variant-numeric:tabular-nums}
+.gram .spell{font-size:16px}
+.gram .ar{grid-column:1/-1;grid-row:auto;text-align:right;font-size:14px;color:var(--muted);margin-top:2px}
+.say.solo{padding:3px}
+.srule b{color:var(--ink);font-weight:600}
 .seg{display:inline-flex;gap:4px;flex-wrap:wrap}
 
 .gtag{display:none}
@@ -152,6 +156,8 @@ body.searching .gtag{display:inline-block;margin-left:10px;font-size:11px;font-w
 /* ---- practice mode ---- */
 body.practice .miss .good{filter:blur(6px);cursor:pointer;user-select:none}
 body.practice .miss .phrase b{filter:blur(5px)}
+body.practice .gram .good{filter:blur(6px);cursor:pointer;user-select:none}
+body.practice .gram .phrase b{filter:blur(5px)}
 body.practice .vocab .ar{filter:blur(6px);cursor:pointer;user-select:none}
 body.practice .word.shown .good,body.practice .word.shown .phrase b,body.practice .word.shown .ar{filter:none}
 
@@ -178,8 +184,8 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="wrap">
 <header>
   <p class="eyebrow">4,613 of your messages · 24,434 of my replies</p>
-  <h1>Spelling Blind Spots</h1>
-  <p class="lede"><b id="cMiss">0</b> words you misspelled across every project on this account, plus <b id="cVocab">0</b> words I use most when I reply to you. Tap <span style="color:var(--accent)">▶</span> to hear it in an American accent.</p>
+  <h1>Spelling &amp; Grammar Blind Spots</h1>
+  <p class="lede"><b id="cMiss">0</b> words you misspelled and <b id="cGram">0</b> grammar mistakes from every project on this account, plus <b id="cVocab">0</b> words I use most when I reply to you. Tap <span style="color:var(--accent)">▶</span> to hear it in an American accent.</p>
 </header>
 
 <div class="controls">
@@ -187,6 +193,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="seg" role="group" aria-label="Show">
     <button class="tgl" data-show="all" aria-pressed="true">All</button>
     <button class="tgl" data-show="miss" aria-pressed="false">Misspelled</button>
+    <button class="tgl" data-show="gram" aria-pressed="false">Grammar</button>
     <button class="tgl" data-show="vocab" aria-pressed="false">Claude's words</button>
   </div>
   <button class="tgl" id="practice" aria-pressed="false">Practice mode</button>
@@ -205,7 +212,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div id="list"></div>
 <p class="empty" id="empty" hidden>Nothing matches that search — not in the words, the Arabic or the example sentences.</p>
 
-<footer>Pronunciations are respellings, not IPA — capitals mark the stressed syllable. Claude's counts come from 24,434 replies across all your projects, with code, file paths and links stripped out. Voice comes from your browser's built-in US English speech.</footer>
+<footer>Grammar counts are how many of your message lines show the pattern (a few may be near-misses). Pronunciations are respellings, not IPA — capitals mark the stressed syllable. Claude's counts come from 24,434 replies across all your projects, with code, file paths and links stripped out. Voice comes from your browser's built-in US English speech.</footer>
 </div>
 
 <script>
@@ -490,6 +497,8 @@ const GROUPS = [
   }
 ];
 
+const GRAMMAR = [{"t":"Questions: helper verb first","ar":"ترتيب الكلمات في السؤال","rule":"In a question, <code>can · do · does · did · will</code> comes <b>before</b> the subject. Arabic keeps the order of a statement (<i>إزاي أنا أقدر</i>), English flips it: <code>how I can</code> → <code>how can I</code>.","w":[["how i can","how can I","«إزاي أقدر» — في السؤال، can تيجي قبل I","How can I check this in production?",32],["why i get","why do I get","«ليه بيظهرلي» — سؤال بفعل عادي يحتاج do/does/did","Why do I get duplicate data in the response?",12],["is this problem will · is it will","will this problem","«هل المشكلة دي هتحصل» — will وحدها تكفي، من غير is","Will this problem happen again in the future?",5],["where i can","where can I","«فين أقدر» — نفس القاعدة مع where","Where can I regenerate this translation?",4],["how you calc","how do you calculate","«بتحسب إزاي» — do قبل الفاعل في المضارع","How do you calculate the risk for every signal?",4],["why you close","why did you close","«ليه قفلت» — did للماضي، والفعل بعدها في المصدر","Why did you close ZEOT and SKPC?",3],["what this do · what it do","what does this do","«ده بيعمل إيه» — does مع this/it","What does this do to the cost?",2],["is need","does it need","«هل محتاج» — need فعل، فالسؤال بـ does مش is","Does it need to have the same name?",2],["what user get","what does the user get","«المستخدم بياخد إيه» — does + الفعل في المصدر","What does the user get if he tries to log in?",1],["is send","is it sent","«هل بيتبعت» — is + الفاعل + التصريف الثالث","Is it sent to current users?",1],["are you finish","have you finished","«خلصت؟» — have you finished أو are you done","Have you finished the review?",1],["not sure is it will","not sure whether it will","«مش متأكد إذا كان» — السؤال جوه جملة: whether + ترتيب عادي","I'm not sure whether it will commit or remove it from GitHub.",1]]},{"t":"He, she, it: add -s","ar":"الفعل مع المفرد الغائب","rule":"With <code>he · she · it</code> or one thing (<i>the chart, the user</i>), the present verb takes <b>-s</b>: <code>it has · it goes · he tries</code>. Only <code>I · you · we · they</code> use the bare verb.","w":[["it get","it gets","«بيجيب» — it gets","It gets all signals, and I filter them by period.",21],["it have","it has","«فيه / عنده» — it + has، مش have","It has some layout bugs on mobile.",14],["if it go up","if it goes up","«لو طلع» — بعد if كمان: it goes","If it goes up, move the stop up with it.",3],["if he try","if he tries","«لو حاول» — try → tries مع he","What happens if he tries to log in?",2],["student who have","a student who has","«الطالب اللي عنده» — مفرد: who has","Let a student who has a favorite experiment see his attempts.",2],["he he have","he has","«لو عنده» — he has (والكلمة اتكررت مرتين)","Block the request if he has a pending order.",1]]},{"t":"One or many?","ar":"المفرد والجمع","rule":"<code>this · that · every · each</code> go with <b>one</b> thing. <code>these · those · all · two, three…</code> go with <b>many</b>, and the noun gets <b>-s</b>.","w":[["this changes","these changes","«التغييرات دي» — this للمفرد، these للجمع","Commit these changes to a new branch.",24],["all project · all file","all projects · all files","«كل المشاريع» — all + جمع","Update the docs in all projects.",11],["this two project","these two projects","«المشروعين دول» — these + الاسم بالجمع","In these two projects I found two students with the same phone number.",3],["every signals","every signal","«كل توصية» — every + مفرد دايمًا","How do you calculate the risk for every signal?",3],["8 order","8 orders","«٨ أوامر» — بعد رقم أكبر من ١ الاسم بالجمع","Show only the latest 8 orders on the landing page.",2]]},{"t":"After a preposition: verb + -ing","ar":"بعد حرف الجر: الفعل + ing","rule":"After <code>after · before · by · without · about · for</code>, a verb takes <b>-ing</b>: <code>after adding</code>, <code>before creating</code>, <code>by removing</code>. Arabic uses the masdar (<i>بعد إضافة</i>), and in English that is the -ing form.","w":[["before create","before creating","«قبل إنشاء» — before + ing","Review the order list before creating any order.",14],["after add","after adding","«بعد إضافة» — after + ing","The button stops working after adding the 4-digit code.",7],["by remove","by removing","«عن طريق حذف» — by + ing","You can reach the stage DB by removing _DEV from .env.",3],["without change","without changing","«من غير ما تغيّر» — without + ing","Can I remove it without changing the repo?",3],["what about add","what about adding","«إيه رأيك نضيف» — what about + ing","What about adding a sell order before the targets?",3],["no need for show","no need to show","«مفيش داعي نعرض» — no need to + المصدر","There's no need to show this 44%.",1]]},{"t":"Verb form after can, will, to, didn't","ar":"شكل الفعل بعد الأفعال المساعدة","rule":"After <code>can · will · should · must · to · didn't</code> the verb stays <b>bare</b>: <code>will send</code>, not <i>will sent</i>; <code>didn't find</code>, not <i>didn't found</i>. After <code>want someone</code> add <code>to</code>.","w":[["will sent · should sent","will send","«هيبعت» — بعد will الفعل في المصدر","It will send you an email to review.",5],["didn't founded","isn't found · didn't find","«مش موجود» — didn't + المصدر: didn't find","The rate is shown on the daily tab but isn't found on the other tabs.",4],["to be have","to have","«عشان يكون فيه» — to have، من غير be","Can I improve the chart on the website to have more analysis tools?",2],["want you make","want you to make","«عايزك تعمل» — want + someone + to + الفعل","I want you to make an HTML page with all the jobs.",2],["didn't any signal","didn't get any signal","«مجاش ولا توصية» — didn't يحتاج فعل بعده","We didn't get any signal today.",2],["to fixed","to fix","«عشان أصلّح» — to + المصدر","Check the log to fix the automation.",1],["prevent student to apply","prevent students from applying","«يمنع الطالب إنه يقدّم» — prevent … from + ing","Prevent students from applying to the same training twice.",1]]},{"t":"Passive: is / was / will be + 3rd form","ar":"المبني للمجهول","rule":"When the thing <b>receives</b> the action (<i>اتضاف · اتصلّح · هيتبعت</i>), use <code>be + past participle</code>: <code>was added</code>, <code>will be sent</code>, <code>is fixed</code>.","w":[["will added · should added","will be added · should be added","«هيتضاف» — will be + التصريف الثالث","Which NDK version will be added?",4],["what done","what was done","«اللي اتعمل» — was done","Report what was done in each project.",3],["it will forward to","it will be forwarded to","«هيتحوّل لـ» — الرسالة بيتعمل فيها الفعل، فـ be forwarded","Later, it will be forwarded to visitors.",3],["what add this year","what was added this year","«اللي اتضاف السنة دي» — was + added","Generate a report of what was added this year.",2],["what fixed","what was fixed","«اللي اتصلّح» — was fixed","Comment on what was fixed in testing.",1]]},{"t":"Small words: the, a, in, on, at","ar":"أدوات التعريف وحروف الجر","rule":"<code>same</code> always takes <code>the</code>. A new single thing takes <code>a</code>. Apps and screens are <code>on</code> (<i>on mobile, on Telegram, on the website</i>), but a browser is <code>in</code> (<i>in Chrome</i>).","w":[["with same · in same","with the same","«بنفس» — same لازم قبلها the","Two students with the same phone number.",32],["in new branch","in a new branch","«في فرع جديد» — حاجة واحدة جديدة: a new","Start phase 0 in a new branch.",20],["till now","so far","«لحد دلوقتي» — so far مع have/has","No T0 signal has fired so far.",13],["in mobile","on mobile","«على الموبايل» — on mobile","It has some layout bugs on mobile.",7],["at chrome","in Chrome","«في كروم» — المتصفح in","I see a black box when I click the extension in Chrome.",5],["at telegram · at website","on Telegram · on the website","«على تليجرام / على الموقع» — on","Improve the end-of-session report on Telegram.",5],["at this project","in this project","«في المشروع ده» — in this project","Read the code before any bug fix in this project.",2],["mention about","mention","«يذكر» — mention من غير about","Write a new one for Thndr without mentioning the Chrome extension.",2],["aware about","aware of","«واخد باله من» — aware of","Be aware of the code before you change it.",1],["not more this","not more than this","«مش أكتر من كده» — more than","Alert only once, not more than this.",1]]},{"t":"Noun or verb?","ar":"اسم ولا فعل","rule":"Some pairs look alike but play different roles. The <b>verb</b> is the action (<code>analyze · enhance · translate · describe</code>), the <b>noun</b> is the thing (<code>analysis · enhancement · translation · description</code>).","w":[["this enhance · any enhance","this enhancement","«التحسين ده» — enhance فعل، enhancement اسم","Recheck all pages and apply this enhancement.",2],["this translate","this translation","«الترجمة دي» — translation اسم","Where can I regenerate this translation?",2],["new register","new registrations","«التسجيلات الجديدة» — registration اسم","Let the admin stop new registrations at any time.",2],["can analysis","can analyze","«أقدر أحلل» — analyze فعل، analysis اسم","Now I can analyze any symbol from the dashboard.",1],["any recommend","any recommendation","«أي توصية» — recommendation اسم","Is there any recommendation for T0 so far?",1],["descript","describe","«يوصف» — describe فعل، description اسم","Describe what he has built so far.",1]]},{"t":"Capital I","ar":"حرف I كبير دايمًا","rule":"The word <code>I</code> (أنا) is <b>always</b> a capital letter, even in the middle of a sentence: <code>can I</code>, <code>I'm</code>, <code>I've</code>.","w":[["i want · i can","I want · I can","«أنا» — I كبيرة دايمًا","No, I want to try another name.",307]]}];
+
 const VOCAB = [
   {
     t:"Linking words & adverbs", ar:"كلمات الربط والظروف",
@@ -700,20 +709,28 @@ const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l8 5-8 5z
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- render ---------- */
-let total = 0, nMiss = 0, nVocab = 0;
+let total = 0, nMiss = 0, nVocab = 0, nGram = 0;
+const boldPhrase = (phrase, good) => {
+  const k = good.split(' · ')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return esc(phrase).replace(new RegExp(esc(k), 'i'), m => '<b>' + m + '</b>');
+};
 const bold = (phrase, word) => esc(phrase).replace(
   new RegExp('\\b(' + word.replace(/-/g, '\\-') + ")(s|d|ed|es|ing|'s)?\\b", 'i'), m => '<b>' + m + '</b>');
 
 function row(id, kind, bad, good, ar, phrase, say, freq, grp) {
-  const top = kind === 'miss'
-    ? `<span class="bad">${esc(bad)}</span><span class="arrow">→</span><span class="good">${esc(good)}</span>`
-    : `<span class="good">${esc(good)}</span><span class="freq" title="Times Claude used it">×${freq}</span>`;
+  const top = kind === 'vocab'
+    ? `<span class="good">${esc(good)}</span><span class="freq" title="Times Claude used it">×${freq}</span>`
+    : `<span class="bad">${esc(bad)}</span><span class="arrow">→</span><span class="good">${esc(good)}</span>` +
+      (kind === 'gram' ? `<span class="freq" title="Lines where you wrote it">×${freq}</span>` : '');
+  const sayBox = say
+    ? `<span class="say"><button class="play" data-say="${esc(good)}" aria-label="Hear ${esc(good)}">${PLAY}</button><code>${esc(say)}</code></span>`
+    : `<span class="say solo"><button class="play" data-say="${esc(good.split(' · ')[0])}" aria-label="Hear ${esc(good)}">${PLAY}</button></span>`;
   return `<div class="word ${kind}" id="w${id}" data-k="${esc(((bad||'')+' '+good+' '+ar).toLowerCase())}" data-p="${esc(phrase.toLowerCase())}">
     <div class="spell">${top}<span class="gtag">${esc(grp || '')}</span></div>
     <div class="ar">${esc(ar)}</div>
     <div class="line2">
-      <span class="say"><button class="play" data-say="${esc(good)}" aria-label="Hear ${esc(good)}">${PLAY}</button><code>${esc(say)}</code></span>
-      <span class="phrase">${bold(phrase, good)} <button class="play ghost" data-say="${esc(phrase)}" aria-label="Hear the phrase">${PLAY}</button></span>
+      ${sayBox}
+      <span class="phrase">${kind === 'gram' ? boldPhrase(phrase, good) : bold(phrase, good)} <button class="play ghost" data-say="${esc(phrase)}" aria-label="Hear the phrase">${PLAY}</button></span>
       <button class="mark" data-id="${id}" aria-label="Mark ${esc(good)} as learned" aria-pressed="false">✓</button>
     </div>
   </div>`;
@@ -721,7 +738,7 @@ function row(id, kind, bad, good, ar, phrase, say, freq, grp) {
 
 function section(g, n, rows, part) {
   return `<section data-part="${part}">
-    <div class="shead"><h2>${n}. ${g.t}</h2><span class="ar">${g.ar}</span><span class="n">${g.w.length} words</span></div>
+    <div class="shead"><h2>${n}. ${g.t}</h2><span class="ar">${g.ar}</span><span class="n">${g.w.length} ${part === 'gram' ? 'patterns' : 'words'}</span></div>
     <p class="srule">${g.rule}</p>${rows}
   </section>`;
 }
@@ -732,16 +749,23 @@ GROUPS.forEach((g, gi) => {
   html += section(g, gi + 1, g.w.map(([bad, good, ar, phrase, say], wi) =>
     row(gi + '-' + wi, 'miss', bad, good, ar, phrase, say, '', g.t)).join(''), 'miss');
 });
+html += '<div class="part" data-part="gram"><h2 class="ptitle">Grammar you got wrong</h2><p class="psub">Patterns from your own messages, fixed. ×N is how many lines had it. Tap ▶ to hear the right way.</p></div>';
+GRAMMAR.forEach((g, gi) => {
+  nGram += g.w.length;
+  html += section(g, gi + 1, g.w.map(([bad, good, ar, phrase, freq], wi) =>
+    row('g' + gi + '-' + wi, 'gram', bad, good, ar, phrase, '', freq, 'Grammar · ' + g.t)).join(''), 'gram');
+});
 html += '<div class="part" data-part="vocab"><h2 class="ptitle">Words Claude uses in replies</h2><p class="psub">The most frequent non-basic words in my 24,434 replies to you. ×N is how many times I used it.</p></div>';
 VOCAB.forEach((g, gi) => {
   nVocab += g.w.length;
   html += section(g, gi + 1, g.w.map(([good, ar, phrase, say, freq], wi) =>
     row('v' + gi + '-' + wi, 'vocab', '', good, ar, phrase, say, freq, 'Claude · ' + g.t)).join(''), 'vocab');
 });
-total = nMiss + nVocab;
+total = nMiss + nGram + nVocab;
 document.getElementById('list').innerHTML = html;
 document.getElementById('cMiss').textContent = nMiss;
 document.getElementById('cVocab').textContent = nVocab;
+document.getElementById('cGram').textContent = nGram;
 
 /* ---------- speech ---------- */
 const note = document.getElementById('note');
@@ -837,7 +861,7 @@ const q = document.getElementById('q');
 let show = 'all';
 function applyFilter() {
   const t = q.value.trim().toLowerCase();
-  const rx = new RegExp('(^|[\\s·/(،-])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const rx = new RegExp('(^|[\\s·/(،«-])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const rows = [...document.querySelectorAll('.word')];
   const inPart = w => show === 'all' || w.classList.contains(show);
   let byWord = !t || rows.some(w => inPart(w) && rx.test(w.dataset.k));
